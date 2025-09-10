@@ -1,0 +1,110 @@
+:root {
+    --bg-color: #1a1b1e;
+    --calculator-bg: #222429;
+    --display-bg: #2d3036;
+    --key-bg: #2d3036;
+    --key-active-bg: #3c3f46;
+    --operator-key-bg: #0066ff;
+    --operator-key-active-bg: #0052cc;
+    --equal-key-bg: #28a745;
+    --equal-key-active-bg: #218838;
+    --text-color: #ffffff;
+    --special-key-color: #a5a6a8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%; 
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    background-color: var(--calculator-bg);
+    border-radius: 2.4rem;
+    overflow: hidden;
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.calculator-display {
+    background-color: var(--calculator-bg);
+    padding: 4rem 2rem 2rem;
+    text-align: right;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.previous-operand {
+    font-size: 2rem;
+    color: var(--special-key-color);
+    min-height: 2.4rem;
+}
+
+.current-operand {
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+.calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #1a1b1e;
+    padding: 1px;
+}
+
+.calculator-keys button {
+    border: none;
+    background-color: var(--key-bg);
+    color: var(--text-color);
+    font-size: 2.4rem;
+    font-weight: 500;
+    padding: 2.5rem 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent; 
+}
+
+.calculator-keys button:active {
+    background-color: var(--key-active-bg);
+}
+
+.key--operator {
+    background-color: var(--operator-key-bg);
+}
+.key--operator:active {
+    background-color: var(--operator-key-active-bg);
+}
+
+.key--special {
+     color: var(--special-key-color);
+}
+
+.key--equal {
+    background-color: var(--equal-key-bg);
+    grid-column: span 2;
+}
+.key--equal:active {
+    background-color: var(--equal-key-active-bg);
+}
